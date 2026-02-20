@@ -1,0 +1,103 @@
+<evaluation>
+   <!--
+     SAP HANA MCP Server Evaluation
+     ================================
+     All questions target stable system catalog objects (SYS schema) that exist on
+     every standard SAP HANA installation and do not change between runs.
+
+     To verify answers against your instance, run the evaluation harness:
+       python scripts/evaluation.py -t stdio -c python -a server.py \
+         -e HANA_HOST=... -e HANA_USER=... -e HANA_PASSWORD=... evaluation.xml
+   -->
+
+   <qa_pair>
+      <question>
+         Using the SAP HANA MCP server, list all schemas and identify which schema
+         owns the built-in diagnostic and system monitoring views. What is the name
+         of the schema that owns objects like M_TABLES and M_CONNECTIONS?
+      </question>
+      <answer>SYS</answer>
+   </qa_pair>
+
+   <qa_pair>
+      <question>
+         Describe the structure of the SYS.SCHEMAS table. How many columns does
+         this system catalog table have? Provide the exact integer count.
+      </question>
+      <answer>6</answer>
+   </qa_pair>
+
+   <qa_pair>
+      <question>
+         Using the SAP HANA MCP server, retrieve a sample row from the SYS.DUMMY
+         table. What is the name of the single column in SYS.DUMMY?
+      </question>
+      <answer>DUMMY</answer>
+   </qa_pair>
+
+   <qa_pair>
+      <question>
+         Describe the SYS.DUMMY table and look at its column's data type.
+         What is the DATA_TYPE_NAME of the column in SYS.DUMMY?
+      </question>
+      <answer>VARCHAR</answer>
+   </qa_pair>
+
+   <qa_pair>
+      <question>
+         Using the SAP HANA MCP server, query the SYS.SCHEMAS catalog to find
+         schemas whose names start with the underscore character (_). Among all
+         schemas returned, which one appears first alphabetically?
+         Use: SELECT SCHEMA_NAME FROM SYS.SCHEMAS WHERE SCHEMA_NAME LIKE '\_%' ESCAPE '\'
+         ORDER BY SCHEMA_NAME. Provide the exact schema name.
+      </question>
+      <answer>_SYS_AFL</answer>
+   </qa_pair>
+
+   <qa_pair>
+      <question>
+         Search for all tables in the SYS schema whose names contain the word
+         "PRIVILEGE". Among these tables, which one appears first alphabetically?
+         Provide the exact table name (without schema prefix).
+      </question>
+      <answer>EFFECTIVE_PRIVILEGE_GRANTEES</answer>
+   </qa_pair>
+
+   <qa_pair>
+      <question>
+         Describe the SYS.TABLE_COLUMNS catalog view. Identify the column used to
+         indicate whether a column can contain NULL values. What is the exact
+         column name that stores this nullability flag?
+      </question>
+      <answer>IS_NULLABLE</answer>
+   </qa_pair>
+
+   <qa_pair>
+      <question>
+         Using the SAP HANA MCP server, execute a query to find how many tables
+         exist in the SYS schema by running:
+         SELECT COUNT(*) AS CNT FROM SYS.TABLES WHERE SCHEMA_NAME = 'SYS'
+         What integer value does CNT return? Provide only the number.
+      </question>
+      <answer>FILL_IN_FROM_YOUR_INSTANCE</answer>
+   </qa_pair>
+
+   <qa_pair>
+      <question>
+         Get column statistics for the SCHEMA_NAME column in SYS.SCHEMAS.
+         What is the minimum value (MIN) returned for the SCHEMA_NAME column —
+         i.e., which schema name comes first alphabetically across all schemas?
+         Provide the exact schema name string.
+      </question>
+      <answer>_SYS_AFL</answer>
+   </qa_pair>
+
+   <qa_pair>
+      <question>
+         Describe the SYS.USERS catalog view. Find the column that stores the
+         current connection status of a user (whether they are connected or not).
+         What is the exact column name for this field?
+      </question>
+      <answer>IS_CONNECTED</answer>
+   </qa_pair>
+</evaluation>
